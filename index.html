@@ -15,6 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="EndOfTime">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" href="./icon-192.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#07080A;
@@ -449,6 +450,78 @@ body{
 .peek.on{opacity:1}
 .peek b{color:var(--white);letter-spacing:.16em;margin-right:6px}
 
+/* ══════════════════════════════════════════════════════════════
+   般若・暗夜（2026-12-08）—— 主畫面上方切換列＋式神六格
+   接在原本樣式後面蓋過去；要退回舊樣子，把這一整段刪掉就好
+   ══════════════════════════════════════════════════════════════ */
+:root{
+  --serif:'Noto Serif TC','Songti TC','Noto Serif CJK TC',serif;
+  --bone:#EDE6DA; --ash:#8C8389; --dust:#5A5257;
+  --blood:#A8001A; --blood-hi:#FF2B3A; --ember:#FF6A3D;
+  --edge2:#2B1D21; --edge3:#4A2A30;
+}
+#dash{background:var(--ink)}
+#dash>.switch,#dash>.views{position:relative;z-index:2}
+/* 背景：墨煙＋火星＋淡淡的般若 */
+.dbg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.dbg canvas{position:absolute;inset:0;width:100%;height:100%}
+.dbg .smoke{filter:blur(18px);opacity:.9}
+.dbg .mask{position:absolute;left:50%;top:54%;width:min(96vw,480px);transform:translate(-50%,-50%);
+  opacity:.16}
+.dbg::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(120% 80% at 50% 40%,transparent 45%,rgba(0,0,0,.8) 100%)}
+
+/* ── 上方切換列：兩顆朱印 ── */
+.switch{gap:8px;padding:10px 12px 10px;border-bottom:1px solid var(--edge2);
+  background:linear-gradient(180deg,rgba(11,8,9,.95),rgba(11,8,9,.6))}
+.seg{gap:6px;padding:0;background:none;border:0;clip-path:none}
+.seg button{
+  font-family:var(--serif);font-weight:900;font-size:16px;letter-spacing:.55em;text-indent:.55em;
+  color:var(--ash);padding:11px 0;clip-path:none;isolation:isolate;
+  background:rgba(16,12,14,.75);border:1px solid var(--edge2);border-radius:3px;
+  transition:color .2s ease,border-color .2s ease,box-shadow .2s ease}
+.seg button::before{background:radial-gradient(circle at 35% 30%,#D1122A,var(--blood) 55%,#5E000E)}
+.seg button.on{color:#fff;border-color:var(--blood);
+  box-shadow:0 0 18px rgba(168,0,26,.55),inset 0 0 0 1px rgba(255,255,255,.08);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.seg button.on::after{background:linear-gradient(100deg,transparent,rgba(255,220,220,.35),transparent)}
+/* 選中那顆的左下角蓋一個小印 */
+.seg button>.pip{position:absolute;left:8px;top:50%;width:6px;height:6px;margin-top:-3px;
+  border:1px solid currentColor;transform:rotate(45deg);opacity:.5}
+.seg button.on>.pip{background:#fff;border-color:#fff;opacity:.9}
+.reload{flex:0 0 44px;border-radius:50%;clip-path:none;color:var(--ash);
+  background:rgba(16,12,14,.75);border:1px solid var(--edge3)}
+.reload:active{color:var(--blood-hi);border-color:var(--blood-hi)}
+.reload:active svg{transform:rotate(-120deg)}
+.reload svg{transition:transform .3s ease}
+
+/* ── 式神六格：六張御札 ── */
+.grid{gap:9px;padding:12px}
+.tile{
+  border-radius:4px;border:1px solid var(--edge2);
+  background:linear-gradient(160deg,rgba(30,18,22,.66),rgba(9,7,8,.8));
+  border-top-color:var(--edge3);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  padding:14px 14px 13px}
+.tile:active{background:linear-gradient(160deg,rgba(40,20,24,.92),rgba(12,8,9,.95))}
+/* 原本的大圖示底紋換成一個大字 */
+.tile .ghost{display:none}
+.tile .kj{position:absolute;right:-.06em;bottom:-.2em;pointer-events:none;
+  font-family:var(--serif);font-weight:900;font-size:min(30vw,128px);line-height:1;
+  color:var(--c);opacity:.1;transition:opacity .18s ease}
+.grid.live .tile .kj{opacity:calc(.09 + var(--scan) * .22);
+  text-shadow:0 0 calc(var(--scan) * 30px) var(--c);transition:none}
+.tile:active .kj{opacity:.22}
+/* 右上角：式神編號（壹～陸），直書 */
+.tile .no{position:absolute;right:11px;top:12px;writing-mode:vertical-rl;
+  font-family:var(--serif);font-weight:900;font-size:11px;letter-spacing:.25em;color:var(--blood-hi);opacity:.75}
+.tile .lamp{width:40px;height:40px}
+.tile .zh{font-family:var(--serif);font-weight:900;font-size:22px;letter-spacing:.14em;color:var(--bone)}
+.tile .en{font-size:8px;letter-spacing:.28em;color:var(--dust)}
+.tile::after{top:14px;bottom:14px;width:2px}
+/* 掃描經過：左上角一點紅暈 */
+.tile .glow{border-radius:4px;background:radial-gradient(circle at 20% 22%,var(--c),transparent 60%)}
+.tile .sweep{background:linear-gradient(90deg,transparent,rgba(255,43,58,.55),transparent)}
+
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
 </head>
@@ -487,10 +560,15 @@ body{
 
 <!-- 3 · 主畫面 -->
 <section class="screen" id="dash">
+  <div class="dbg" aria-hidden="true">
+    <canvas class="smoke" id="dSmoke"></canvas>
+    <canvas id="dEmbers"></canvas>
+    <img class="mask" id="dMask" alt="">
+  </div>
   <div class="switch">
     <div class="seg">
-      <button id="tabLaunch" class="on">式　神</button>
-      <button id="tabBoard">業　簿</button>
+      <button id="tabLaunch" class="on"><span class="pip"></span>式神</button>
+      <button id="tabBoard"><span class="pip"></span>業簿</button>
     </div>
     <button class="reload" id="reload" aria-label="重新載入儀表板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -537,17 +615,17 @@ const ASSET = {
 };
 
 const APPS = [
-  { zh:'胎壓',   en:'Tire Pressure', line:'TIRE PRESSURE MONITOR', c:'red', icon:'tire',
+  { zh:'胎壓', kj:'胎',   en:'Tire Pressure', line:'TIRE PRESSURE MONITOR', c:'red', icon:'tire',
     pkg:'com.zl.dev.tire.king',  cls:'com.zl.dev.tire.ui.LauncherActivity' },
-  { zh:'方向',   en:'Signal',        line:'SIGNAL RELAY',          c:'amber', icon:'turn',
+  { zh:'方向', kj:'向',   en:'Signal',        line:'SIGNAL RELAY',          c:'amber', icon:'turn',
     pkg:'com.koso.flasher',      cls:'com.koso.flasher.MainActivity' },
-  { zh:'光輪',   en:'Wheel Light',   line:'WHEEL LIGHT ARRAY',     c:'violet', icon:'wheel',
+  { zh:'光輪', kj:'輪',   en:'Wheel Light',   line:'WHEEL LIGHT ARRAY',     c:'violet', icon:'wheel',
     pkg:'com.szelk.ledlamppro',  cls:'com.szelk.ledlamppro.ui.SplashActivity' },
-  { zh:'大燈',   en:'Headlight',     line:'HEADLIGHT MODULE',      c:'blue', icon:'head',
+  { zh:'頭尾燈', kj:'燈', en:'Head & Tail', line:'HEAD & TAIL LIGHT',      c:'blue', icon:'head',
     pkg:'com.ledlamp',           cls:'com.FirstActivity' },
-  { zh:'背包',   en:'Top Case',      line:'TOP CASE LINK',         c:'green', icon:'bag',
+  { zh:'背包', kj:'箱',   en:'Top Case',      line:'TOP CASE LINK',         c:'green', icon:'bag',
     pkg:'com.rhxled.led_cp',     cls:'com.rhxled.led_cp.WiFiHelper' },
-  { zh:'全車燈', en:'All Lights',    line:'FULL LIGHTING SCENE',   c:'cyan', icon:'beam',
+  { zh:'全車燈', kj:'全', en:'All Lights',    line:'FULL LIGHTING SCENE',   c:'cyan', icon:'beam',
     pkg:'com.spled.scenex',      cls:'com.spled.scenex.MainActivity' },
 ];
 
@@ -633,7 +711,9 @@ APPS.forEach(a => {
   b.style.setProperty('--c', `var(--${a.c})`);
   const svg = ICONS[a.icon] || ICONS.star;
   b.innerHTML =
-    `<span class="ghost"><svg viewBox="0 0 24 24">${svg}</svg></span>
+    `<span class="kj">${a.kj || a.zh.slice(0,1)}</span>
+     <span class="no">${'壹貳參肆伍陸柒捌'[tiles.length] || ''}</span>
+     <span class="ghost"><svg viewBox="0 0 24 24">${svg}</svg></span>
      <span class="lamp"><svg viewBox="0 0 24 24">${svg}</svg></span>
      <span class="txt"><span class="zh">${a.zh}</span><span class="en">${a.en}</span></span>
      <span class="glow"></span>
@@ -784,6 +864,59 @@ $('frame').addEventListener('load', () => {
 });
 $('again').addEventListener('click', loadDash);
 
+/* ── 主畫面背景：墨煙＋火星（跟業簿同一套，切過去才不會像換了個網站） ── */
+let dashBgOn = false;
+function startDashBg(){
+  if (dashBgOn) return; dashBgOn = true;
+  $('dMask').src = ASSET.mark;
+  if (REDUCE) return;
+  /* 墨煙：低解析度算，CSS 模糊放大 */
+  const cv = $('dSmoke'), cx = cv.getContext('2d'), S = 8;
+  const P = new Uint8Array(512);
+  for (let i = 0; i < 256; i++) P[i] = i;
+  for (let i = 255; i > 0; i--){ const j = (Math.random() * (i + 1)) | 0; const t = P[i]; P[i] = P[j]; P[j] = t; }
+  for (let i = 0; i < 256; i++) P[i + 256] = P[i];
+  const fd = t => t * t * (3 - 2 * t), hs = (x, y) => P[P[x & 255] + (y & 255)] / 255;
+  const nz = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), u = fd(x - xi), v = fd(y - yi);
+    const a = hs(xi, yi), b = hs(xi + 1, yi), c = hs(xi, yi + 1), d = hs(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+  let w, h, img;
+  const size = () => { w = Math.ceil(innerWidth / S); h = Math.ceil(innerHeight / S); cv.width = w; cv.height = h; img = cx.createImageData(w, h); };
+  size(); addEventListener('resize', size);
+  /* 火星 */
+  const ev = $('dEmbers'), ex = ev.getContext('2d'), DPR = Math.min(2, devicePixelRatio || 1), ps = [];
+  let W, H;
+  const esize = () => { W = innerWidth; H = innerHeight; ev.width = W * DPR; ev.height = H * DPR; ex.setTransform(DPR,0,0,DPR,0,0); };
+  esize(); addEventListener('resize', esize);
+  const spawn = (p, f) => { p.x = Math.random() * W; p.y = f ? Math.random() * H : H + 10; p.r = .6 + Math.random() * 1.7;
+    p.vy = .25 + Math.random() * .65; p.sw = Math.random() * 6.3; p.l = .4 + Math.random() * .6; };
+  for (let i = 0; i < 26; i++){ const p = {}; spawn(p, true); ps.push(p); }
+  let t = 0, last = 0;
+  (function frame(now){
+    requestAnimationFrame(frame);
+    if (document.hidden || !$('vLaunch').classList.contains('on')) return;   // 業簿那頁有自己的煙，這裡先停
+    ex.clearRect(0, 0, W, H);
+    for (const p of ps){
+      p.y -= p.vy; p.sw += .02; p.x += Math.sin(p.sw) * .35;
+      if (p.y < -10) spawn(p, false);
+      ex.beginPath(); ex.arc(p.x, p.y, p.r, 0, 7);
+      ex.fillStyle = 'rgba(255,' + (80 + p.r * 30 | 0) + ',50,' + p.l * (.5 + .5 * Math.sin(p.sw * 3)) + ')';
+      ex.shadowColor = 'rgba(255,60,40,.9)'; ex.shadowBlur = 8; ex.fill();
+    }
+    if (now - last < 60) return;
+    last = now; t += .012;
+    const d = img.data;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){
+      const fx = x * .07, fy = y * .07, q = nz(fx + t * .6, fy + t * 1.3);
+      let n = nz(fx + q * 2.2 - t * .3, fy + q * 1.6 + t * .9) * .65 + nz(fx * 2.1 + t, fy * 2.1 + t * 1.6) * .35;
+      n = Math.max(0, n - .44) * 2.1;
+      const k = n * (.3 + .7 * (1 - y / h)), i = (y * w + x) * 4;
+      d[i] = 120 * k + 18; d[i + 1] = 8 * k + 6; d[i + 2] = 14 * k + 9; d[i + 3] = Math.min(255, 230 * k);
+    }
+    cx.putImageData(img, 0, 0);
+  })(0);
+}
+
 /* ── 流程 ── */
 function show(id){
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
@@ -800,6 +933,7 @@ function finish(){
   try{ fade(aTrans); }catch(e){}
   show('dash'); loadDash();
   revealTiles();
+  startDashBg();
   armedAt = Date.now() + 900;     /* 0.9 秒內的觸碰一律無效 */
   setTimeout(startScan, 1400);    /* 等進場自檢跑完才開始巡 */
 }
